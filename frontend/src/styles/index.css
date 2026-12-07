@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --color-ivory: var(--hv-ivory);
+  --color-paper: var(--hv-paper);
+  --color-maroon: var(--hv-maroon);
+  --color-maroon-dark: var(--hv-maroon-dark);
+  --color-antique-gold: var(--hv-antique-gold);
+  --color-charcoal: var(--hv-charcoal);
+  --color-muted: var(--hv-muted);
+  --color-muted-ivory: var(--hv-muted-on-ivory);
+  --color-border: var(--hv-border);
+  --color-success: var(--hv-success);
+  --color-error: var(--hv-error);
+
+  --font-serif: var(--hv-font-serif);
+  --font-sans: var(--hv-font-sans);
+}
+
+@layer base {
+  html {
+    background-color: var(--hv-ivory);
+    color: var(--hv-charcoal);
+    font-family: var(--hv-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--hv-ivory);
+    color: var(--hv-charcoal);
+    overflow-x: clip;
+  }
+
+  /* Accessible focus indicators — WCAG 2.2 AA & Modern Web Guidance */
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--hv-maroon);
+    outline-offset: 3px;
+  }
+
+  /* Prevent page scroll chaining beneath modal dialogs */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(37, 33, 31, 0.45);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Canonical visually-hidden utility (preserves accessibility tree & focusable skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--hv-maroon);
+  color: var(--hv-paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: var(--hv-shadow-elevated);
+}
+
+/* Fluid editorial display scale (max <= 2.5x min for WCAG 1.4.4 200% zoom support) */
+.hv-display-hero {
+  font-family: var(--hv-font-serif);
+  font-size: clamp(2.35rem, 1.5rem + 3.2vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.hv-display-section {
+  font-family: var(--hv-font-serif);
+  font-size: clamp(1.85rem, 1.35rem + 1.8vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Limited Liquid Glass accent for sticky navigation on scroll */
+.hv-liquid-glass {
+  background-color: var(--hv-paper);
+  border-bottom: 1px solid var(--hv-border);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .hv-liquid-glass-scrolled {
+    background-color: var(--hv-glass-nav-bg);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow:
+      inset 0 -1px 0 var(--hv-glass-border),
+      0 8px 28px -12px rgba(37, 33, 31, 0.12);
+  }
+}
+
+/* Subtle Glassmorphism surface for compact overlays (search, quick drawers) */
+.hv-glass-overlay {
+  background-color: rgba(255, 252, 247, 0.96);
+  border: 1px solid var(--hv-border);
+  box-shadow: var(--hv-shadow-elevated);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .hv-glass-overlay {
+    background-color: var(--hv-glass-bg);
+    backdrop-filter: blur(18px) saturate(135%);
+    border-color: var(--hv-glass-border);
+  }
+}
+
+/* Tactile skeuomorphic stitched frame accent for craft swatches/selectors */
+.hv-tactile-stitch {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 6px rgba(37, 33, 31, 0.06);
+}
+
+.hv-tactile-stitch::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px dashed rgba(184, 149, 84, 0.45);
+  pointer-events: none;
+}
+
+/* Subtle Neumorphic inset reserved exclusively for secondary segmented toggles */
+.hv-neumorphic-tray {
+  background-color: #efe7da;
+  box-shadow:
+    inset 2px 2px 5px rgba(37, 33, 31, 0.08),
+    inset -2px -2px 5px rgba(255, 252, 247, 0.85);
+}
+
+/* Accessible animated subtle shimmer skeleton */
+.hv-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 220, 207, 0.45) 0%,
+    rgba(255, 252, 247, 0.85) 50%,
+    rgba(229, 220, 207, 0.45) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hv-skeleton {
+    animation: hv-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes hv-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

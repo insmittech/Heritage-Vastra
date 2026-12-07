@@ -1,0 +1,34 @@
+:root {
+  /* Heritage Vastra Design Tokens — Source: design.md §3 */
+  --hv-ivory: #f6f0e6;
+  --hv-paper: #fffcf7;
+  --hv-maroon: #641e2b;
+  --hv-maroon-dark: #43131d;
+  --hv-antique-gold: #b89554;
+  --hv-charcoal: #25211f;
+  --hv-muted: #766d65;
+  --hv-muted-on-ivory: #5f5750;
+  --hv-border: #e5dccf;
+  --hv-success: #356b4a;
+  --hv-error: #a33333;
+
+  /* Elevation & Glass Accents */
+  --hv-glass-bg: rgba(255, 252, 247, 0.78);
+  --hv-glass-nav-bg: rgba(246, 240, 230, 0.84);
+  --hv-glass-border: rgba(184, 149, 84, 0.28);
+  --hv-shadow-soft: 0 10px 30px -12px rgba(37, 33, 31, 0.08);
+  --hv-shadow-elevated: 0 22px 48px -18px rgba(37, 33, 31, 0.14);
+
+  /* Typography */
+  --hv-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --hv-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Motion Timing */
+  --hv-duration-fast: 180ms;
+  --hv-duration-base: 260ms;
+  --hv-duration-editorial: 520ms;
+  --hv-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Container */
+  --hv-container-max: 1440px;
+}
