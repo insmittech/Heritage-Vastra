@@ -18,6 +18,7 @@ dist/
 build/
 frontend/dist/
 backend/dist/
+deploy.zip
 
 # Logs & caches
 *.log
